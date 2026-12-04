@@ -2,11 +2,17 @@
 
 Interactive DAA course project: manual Sokoban, automatic solution replay, real C++ benchmarks, and a viva source viewer.
 
+## Play modes
+The game opens in single-player mode. Use "Race with a friend" for a two-device race on the same Wi-Fi network. One player creates a room and shares the displayed room code and server address; the other joins from their device. Both get the same puzzle, and the first to place every crate wins.
+
 ## Architecture
 - public/: static HTML, CSS and browser JavaScript (UI and legal gameplay only).
 - public/cpp/: exactly five .cpp files plus common.h. Four small independent solver functions and main.cpp for input/output.
 - api/solve.js: validates a level and algorithm, invokes the compiled native C++ executable.
 - Vercel compiles C++ at install time, packages engine/solver in the function, and serves the static UI.
+
+## Run a two-device race on the same Wi-Fi
+Run `npm start` on the laptop hosting the game. Open the Wi-Fi address printed by the server on both devices. On the host, select a puzzle and create a room; on the second device, choose the race mode and enter the room code. Keep the host laptop and server running until the race ends. The room state is held in server memory and is cleared when the server restarts.
 
 ## Local testing (Linux/macOS or WSL)
 npm run build:cpp
